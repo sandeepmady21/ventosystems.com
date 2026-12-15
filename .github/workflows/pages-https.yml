@@ -18,10 +18,12 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: .github/scripts
-      - name: Verify live TLS and at least 14 days of remaining validity
-        run: python3 .github/scripts/check_pages_https.py
-      - name: Show the certificate GitHub Pages reports for comparison
-        if: failure()
+      - name: Read managed certificate metadata
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{cname, https_certificate, https_enforced}'
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{cname, https_certificate, https_enforced}' | tee "$RUNNER_TEMP/pages.json"
+        shell: bash
+      - name: Verify live TLS against Pages and warn 21 days before expiry
+        if: ${{ !cancelled() }}
+        run: python3 .github/scripts/check_pages_https.py "$RUNNER_TEMP/pages.json"
