@@ -674,14 +674,14 @@ a[href^="#"] .arr,a[href^="#"]:hover .arr{transform:none}
 .company-hero-new .reference-home-copy h1{font-size:clamp(48px,6.2vw,96px)}
 @media(max-width:700px){.company-hero-new .reference-home-copy h1{font-size:clamp(36px,11vw,52px)}}
 
-/* Home hero: real product screens, layered */
+/* Layered screenshots on the Products page */
 .hero-stack{position:relative;min-width:0;width:100%;aspect-ratio:1.16/1}
 .stack-card{position:absolute;display:block;margin:0;border-radius:10px;overflow:hidden;background:var(--surface-3);text-decoration:none;
   border:1px solid rgba(255,250,240,.16);
   box-shadow:0 46px 90px -36px rgba(0,0,0,.85),0 14px 28px -14px rgba(0,0,0,.6);
   transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
 .stack-card img{display:block;width:100%;height:auto}
-.stack-back::before,.stack-mid::before{content:"";display:block;height:20px;border-bottom:1px solid var(--ln-2);
+.stack-back::before,.stack-mid::before,.product-stack .stack-front::before{content:"";display:block;height:20px;border-bottom:1px solid var(--ln-2);
   background:radial-gradient(circle at 12px 10px,var(--frame-bar) 3.2px,transparent 3.8px),radial-gradient(circle at 24px 10px,var(--frame-bar) 3.2px,transparent 3.8px),radial-gradient(circle at 36px 10px,var(--frame-bar) 3.2px,transparent 3.8px),var(--tint-3)}
 .stack-back{top:0;right:0;width:86%;z-index:1}
 .stack-mid{left:0;bottom:7%;width:60%;z-index:2}
@@ -689,6 +689,14 @@ a[href^="#"] .arr,a[href^="#"]:hover .arr{transform:none}
 .stack-label{position:absolute;right:10px;top:28px;padding:5px 11px;border-radius:99px;background:#1f1a14;color:#faf6ee;font:600 12.5px/1.2 var(--sans);letter-spacing:.01em}
 .stack-front .stack-label{top:auto;bottom:10px;background:#f47735;color:#1f1a14}
 .stack-card:hover,.stack-card:focus-visible{transform:translateY(-6px);box-shadow:0 56px 100px -36px rgba(0,0,0,.9),0 18px 32px -14px rgba(0,0,0,.6)}
+.product-stack .stack-front{top:0;bottom:auto;right:6%;width:88%}
+.product-stack .stack-back{top:auto;bottom:0;width:53%}
+.product-stack .stack-mid{bottom:3%;width:54%}
+.product-stack .stack-label{top:auto;bottom:9px}
+.product-stack .stack-mid .stack-label{right:auto;left:10px}
+.product-stack .stack-front::before{height:32px;background-position:0 6px}
+.product-stack .stack-front .stack-label{top:4px;bottom:auto;padding-block:4px}
+.product-hero .lead a{color:var(--tx-link);font-weight:600;text-underline-offset:3px}
 .stack-card:focus-visible{outline:2px solid #f47735;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.stack-card{transition:none}.stack-card:hover{transform:none}}
 @media(max-width:900px){.hero-stack{max-width:640px;margin:8px auto 0}}
@@ -912,6 +920,10 @@ a[href^="#"] .arr,a[href^="#"]:hover .arr{transform:none}
 #products .tile-copy .offer-more{margin-top:auto;padding-top:14px}
 #products .tile-head{flex-direction:column-reverse;align-items:flex-start;gap:10px}
 #products .product-tile h3{font-size:22px}
+#sightline.product-tile{border-color:var(--ref-accent)}
+#sightline.product-tile .tile-head{flex-direction:row;align-items:center}
+.product-flag{display:inline-block;padding:4px 8px;border-radius:99px;background:var(--warm);color:var(--tx-link-2);font:500 11px/1.1 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.solutions-menu .product-flag{margin-left:4px;vertical-align:middle}
 #products .product-tile .tile-copy p{font-size:15px}
 @media(max-width:1100px){#products .product-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
 @media(max-width:640px){#products .product-tiles{grid-template-columns:1fr}}
@@ -922,7 +934,9 @@ a[href^="#"] .arr,a[href^="#"]:hover .arr{transform:none}
 .mz{position:relative;display:block;min-height:0;border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:0 34px 70px -34px rgba(0,0,0,.85);text-decoration:none;color:var(--tx);transition:transform .2s}
 .mz:hover{transform:translateY(-3px)}
 .mz img{display:block;width:100%;height:100%;object-fit:cover}
-.mz-plinth{grid-column:span 3}
+.mz-product{grid-column:span 3}
+.mz-product img{object-position:left top}
+.mz-product .mz-label{background:var(--ref-accent);color:#1f1a14}
 .mz-rack{grid-column:span 2}
 .mz-cols{grid-column:span 2}
 .mz-label{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:99px;background:#1f1a14;color:#faf6ee;font:600 13px/1.2 var(--sans)}
