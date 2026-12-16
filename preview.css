@@ -934,9 +934,31 @@ a[href^="#"] .arr,a[href^="#"]:hover .arr{transform:none}
 .mz{position:relative;display:block;min-height:0;border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:0 34px 70px -34px rgba(0,0,0,.85);text-decoration:none;color:var(--tx);transition:transform .2s}
 .mz:hover{transform:translateY(-3px)}
 .mz img{display:block;width:100%;height:100%;object-fit:cover}
-.mz-product{grid-column:span 3}
+.mz-product{grid-column:span 3;container-type:inline-size}
 .mz-product img{object-position:left top}
-.mz-product .mz-label{background:var(--ref-accent);color:#1f1a14}
+.mz-catalog{position:absolute;inset:0;text-decoration:none;border-radius:inherit}
+.mz-catalog:hover .mz-label{text-decoration:underline;text-underline-offset:3px}
+.mz-catalog:focus-visible{outline:none}
+.mz-catalog:focus-visible::after{content:"";position:absolute;inset:0;border-radius:inherit;outline:3px solid #fff;outline-offset:-4px;box-shadow:inset 0 0 0 6px #8b3e18}
+.mz-feature{position:absolute;top:5px;right:8px;display:flex;align-items:center;min-height:44px;padding:0 4px;text-decoration:none;border-radius:99px}
+.mz-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;background:var(--ref-accent);color:#1f1a14;border-radius:99px;box-shadow:0 2px 8px #48261422;font:650 13px/1.04 var(--sans);white-space:nowrap}
+.mz-feature:hover .mz-badge{filter:brightness(1.1)}
+.mz-feature:focus-visible{outline:none}
+.mz-feature:focus-visible .mz-badge{outline:2px solid white;box-shadow:0 0 0 5px #9d3a13}
+.mz-star{display:grid;place-items:center;background:#1f1a14;color:var(--ref-accent);border-radius:50%;width:20px;height:20px}
+.mz-star svg{width:12px;height:12px}
+.mz-badge-copy{display:inline-flex;align-items:center;gap:8px}
+.mz-tag{font:500 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.055em}
+.mz-name{border-left:1px solid rgba(42,22,7,.45);padding-left:8px}
+@container (max-width:286px){
+  .mz-feature{right:5px;top:4px}
+  .mz-badge{gap:6px;padding-left:6px}
+  .mz-star{width:23px;height:23px}
+  .mz-star svg{width:14px;height:14px}
+  .mz-badge-copy{flex-direction:column;align-items:flex-start;gap:1px}
+  .mz-tag{font-size:9.5px;letter-spacing:.085em}
+  .mz-name{border:0;padding:0}
+}
 .mz-rack{grid-column:span 2}
 .mz-cols{grid-column:span 2}
 .mz-label{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:99px;background:#1f1a14;color:#faf6ee;font:600 13px/1.2 var(--sans)}
